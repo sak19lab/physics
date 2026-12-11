@@ -182,6 +182,7 @@ details.re .steps{margin-top:8px;font-size:14px}
 
 <div class="wrap" id="app"></div>
 
+<script src="../shared/sci-math.js"></script>
 <script>
 /* =========================================================
    問題データ（科学と人間生活｜微生物とその利用 ＋ 生物基礎）
@@ -748,6 +749,9 @@ const UNITS = [
   { id:"microbe-kinds", chapter: CH3, title:"微生物の種類",          questions:[] },
 ];
 
+/* 科学のための数学（物理ドリルと共通：../shared/sci-math.js）を「微生物の種類」の前に入れる */
+UNITS.splice(UNITS.findIndex(u => u.id === "microbe-kinds"), 0, ...(window.SCI_MATH_UNITS || []));
+
 const TIME_OPTIONS = [20, 40, 0]; // 秒（0 = なし）
 const TEST_TIME_OPTIONS = [180, 300, 0]; // テスト対策特訓用
 const SHAPES = [
@@ -780,6 +784,7 @@ function unitCard(u, best){
 }
 
 let S = null;     // 現在のゲーム状態
+const T = s => (S && S.unit.html) ? String(s) : esc(s); // html:true の単元は HTML のまま表示
 let tick = null;  // タイマー
 
 /* ---------- ホーム ---------- */
@@ -859,12 +864,12 @@ function showQ(){
     <div class="timer ${S.time?"":"off"}"><i id="bar"></i></div>
     <div class="qcard pop">
       <span class="qno">Q${S.i+1}</span>
-      <p class="qt">${esc(q.q)}</p>
+      <p class="qt">${T(q.q)}</p>
     </div>
     <div class="answers ${S.unit.tf ? "tf" : ""}" id="answers">
       ${order.map((o, k) => S.unit.tf
-        ? `<button class="ans" data-i="${k}"><span class="txt">${esc(o.t)}</span></button>`
-        : `<button class="ans" data-i="${k}"><span class="shape">${SHAPES[k]}</span><span class="txt">${esc(o.t)}</span></button>`).join("")}
+        ? `<button class="ans" data-i="${k}"><span class="txt">${T(o.t)}</span></button>`
+        : `<button class="ans" data-i="${k}"><span class="shape">${SHAPES[k]}</span><span class="txt">${T(o.t)}</span></button>`).join("")}
     </div>
     <div id="fb"></div>`;
   app.querySelectorAll(".ans").forEach(b => b.onclick = () => answer(+b.dataset.i));
@@ -920,8 +925,8 @@ function answer(k){
   document.getElementById("fb").innerHTML = `
     <div class="feedback ${ok?"ok":"ng"} pop">
       <div class="head"><span class="verdict">${verdict}</span>${ok?`<span class="gain">+${gain}</span>`:""}</div>
-      ${ok ? "" : `<p class="correct">正解：<b>${esc(q.c[0])}</b></p>`}
-      ${q.steps ? `<div class="steps">${q.steps.map(s => `<p>${s}</p>`).join("")}</div>` : `<p class="exp">${esc(q.e)}</p>`}
+      ${ok ? "" : `<p class="correct">正解：<b>${T(q.c[0])}</b></p>`}
+      ${q.steps ? `<div class="steps">${q.steps.map(s => `<p>${s}</p>`).join("")}</div>` : `<p class="exp">${T(q.e)}</p>`}
       <button class="btn" id="next">${last ? "結果を見る" : "次の問題へ"}</button>
     </div>`;
   const nx = document.getElementById("next");
@@ -971,9 +976,9 @@ function result(){
 }
 function rv(l){
   return `<div class="rv ${l.ok?"ok":""}">
-    <p class="rq">${esc(l.q.q)}</p>
-    <p class="ra">正解：<b>${esc(l.q.c[0])}</b>${l.ok ? "" : `　あなた：${l.picked ? esc(l.picked) : "時間切れ"}`}</p>
-    ${l.q.steps ? `<details class="re"><summary>解説を見る</summary><div class="steps">${l.q.steps.map(s => `<p>${s}</p>`).join("")}</div></details>` : `<p class="re">${esc(l.q.e)}</p>`}
+    <p class="rq">${T(l.q.q)}</p>
+    <p class="ra">正解：<b>${T(l.q.c[0])}</b>${l.ok ? "" : `　あなた：${l.picked ? T(l.picked) : "時間切れ"}`}</p>
+    ${l.q.steps ? `<details class="re"><summary>解説を見る</summary><div class="steps">${l.q.steps.map(s => `<p>${s}</p>`).join("")}</div></details>` : `<p class="re">${T(l.q.e)}</p>`}
   </div>`;
 }
 

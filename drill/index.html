@@ -207,6 +207,7 @@ details.re .steps{margin-top:8px;font-size:14px}
 
 <div class="wrap" id="app"></div>
 
+<script src="../shared/sci-math.js"></script>
 <script>
 /* =========================================================
    問題データ
@@ -1395,9 +1396,16 @@ UNITS.push({
   ]
 });
 
+/* 科学のための数学（科人ドリルと共通：../shared/sci-math.js） */
+UNITS.push(...(window.SCI_MATH_UNITS || []));
+
 /* トップ画面の並び：分野 → 単元 → モード */
 const LAYOUT = [
-  { field: "物理数学", topics: [ { name: "三角比", sets: ["trig","trig-tf","trig-val-deg","trig-val-rad","trig-test"] } ] },
+  { field: "物理数学", topics: [
+    { name: "単位・接頭語", sets: ["sm-units","sm-prefix","sm-units-tf"] },
+    { name: "指数・指数表示", sets: ["sm-exp","sm-sci"] },
+    { name: "有効数字", sets: ["sm-sigfig","sm-sigfig-calc","sm-sigfig-tf"] },
+    { name: "三角比", sets: ["trig","trig-tf","trig-val-deg","trig-val-rad","trig-test"] } ] },
   { field: "運動の表し方", topics: [
     { name: "等加速度直線運動", sets: ["uniform-accel","uniform-accel-tf","uniform-accel-test"] },
     { name: "速度の合成・相対速度", sets: ["rel-q","rel-tf","rel-test"] }, { name: "自由落下・鉛直投射", sets: ["fall-q","fall-tf","fall-test"] }, { name: "水平投射・斜方投射", sets: ["proj-q","proj-tf"] } ] },
